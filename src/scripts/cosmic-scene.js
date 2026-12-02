@@ -39,7 +39,7 @@ export async function mountCosmicScene() {
     if(disposed)return;
     renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
     renderer.setPixelRatio(Math.min(window.devicePixelRatio,window.innerWidth<700?1.25:1.5));
-    renderer.setClearColor(0x04050a,0);
+    renderer.setClearColor(0x091224,0);
     const scene=new THREE.Scene();
     const camera=new THREE.PerspectiveCamera(46,1,.1,180);
     const cameraStart=new THREE.Vector3(2,1.5,37);
@@ -96,8 +96,9 @@ export async function mountCosmicScene() {
           float exponent=dot(vec3(p.x*p.x,p.y*p.y,p.x*p.y),inverseKernel);
           float diffuse=max(0.0,exp(-.5*exponent)-.011109);
           float core=exp(-r2*pixelSize*pixelSize/(2.2*pixelRatio*pixelRatio));
-          vec3 color=mix(vec3(.19,.40,.65),vec3(.70,.83,.95),pointTone);
-          float alpha=pointOpacity*(diffuse+core*1.4);
+          vec3 filament=mix(vec3(.20,.47,.84),vec3(.80,.91,1.0),pointTone);
+          vec3 color=mix(filament,vec3(1.0,.88,.64),smoothstep(.62,1.0,pointTone)*.80);
+          float alpha=min(1.0,pointOpacity*(diffuse*.74+core*1.95));
           gl_FragColor=vec4(color,alpha);
         }`,
       transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,

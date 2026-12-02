@@ -20,18 +20,18 @@ test('same-month ties preserve ADS order, without using author or paper type',()
     {date:'2026-07',type:'preprint',source_order:2,bibcode:'a'}];
   assert.deepEqual(chronologicalPapers(records).map(p=>p.bibcode),['a','z']);
 });
-test('real catalog has 38 unique papers with valid dated metadata',()=>{
+test('real catalog has 48 unique papers with valid dated metadata',()=>{
   const papers=chronologicalPapers(data.papers);
-  assert.equal(papers.length,38);
-  assert.equal(new Set(papers.map(p=>p.bibcode)).size,38);
-  assert.equal(papers.filter(p=>p.type==='preprint').length,4);
+  assert.equal(papers.length,48);
+  assert.equal(new Set(papers.map(p=>p.bibcode)).size,48);
+  assert.equal(papers.filter(p=>p.type==='preprint').length,10);
   for(const [i,p] of papers.entries()){
     assert.match(p.date,/^20\d{2}-(0[1-9]|1[0-2])$/);
     assert.equal(p.year,Number(p.date.slice(0,4)));
     if(i)assert.ok(papers[i-1].date>=p.date);
     assert.ok(p.title && p.first_author && p.ads_url);
   }
-  assert.equal(papers[0].bibcode,'2026arXiv260708264S');
+  assert.equal(papers[0].bibcode,'arXiv:2609.35471');
   assert.equal(papers.at(-1).bibcode,'2019ApJ...870...45U');
   assert.deepEqual(groupByYear(papers).map(group=>group.year),[2026,2025,2024,2023,2022,2021,2020,2019]);
 });

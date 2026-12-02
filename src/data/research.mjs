@@ -49,6 +49,17 @@ export const researchTopics = [
         text: 'In a collaborative follow-up using the CROCODILE simulation, we examined how rare such quasar concentrations are. Accounting for the non-Gaussian distribution of overdensities reduces their apparent rarity and reconciles Cosmic Himalayas-like structures with the standard ΛCDM framework.',
         citations: ['2026ApJ..1001..172K'],
       },
+      {
+        heading: 'A multiwavelength catalog of the Cosmic Himalayas Extended Field',
+        text: 'CHEF I presents a multiwavelength catalog covering about one square degree around the Cosmic Himalayas. It combines imaging in 24 bands, from the far ultraviolet to 850 μm, to map the galaxies, active nuclei, and dusty sources around the quasar concentration.',
+        citations: ['arXiv:2611.38140'],
+        links: [{ label: 'Explore the CHEF survey and sky viewer', url: 'https://cosmic-himalayas.github.io/chef/' }],
+      },
+      {
+        heading: 'Two velocity groups in the quasar concentration',
+        text: 'CHEF II uses Keck/MOSFIRE spectroscopy to confirm 24 Hα-emitting galaxies in the central 105 square arcminutes. Their redshifts form two groups separated by 2,073 km s⁻¹. The 11 quasars split at the same velocities.',
+        citations: ['arXiv:2611.38161'],
+      },
     ],
   },
   {

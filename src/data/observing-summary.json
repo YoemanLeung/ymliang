@@ -1,5 +1,5 @@
 {
-  "updated": "2026-09-10",
+  "updated": "2026-12-02",
   "period": {
     "start": 2018,
     "end": 2026
@@ -63,7 +63,7 @@
       "pi": {
         "measurements": [
           {
-            "value": 0.5,
+            "value": 1,
             "unit": "nights",
             "basis": "allocated"
           }
@@ -74,7 +74,7 @@
       "collaboration": {
         "measurements": [
           {
-            "value": 8,
+            "value": 9,
             "unit": "nights",
             "basis": "allocated"
           }
@@ -100,7 +100,7 @@
       "collaboration": {
         "measurements": [
           {
-            "value": 2,
+            "value": 3.5,
             "unit": "nights",
             "basis": "allocated"
           }

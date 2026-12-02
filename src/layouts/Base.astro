@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { localUrl } from '../lib/publications.mjs';
-const { title = 'Yongming Liang | Extragalactic astronomy', mode = 'space', description = 'Yongming Liang, ICRR Fellow at The University of Tokyo. Galaxies, black holes, and intergalactic gas in the cosmic web.' } = Astro.props;
+const { title = 'Yongming Liang | Extragalactic astronomy', mode = 'space', description = 'Yongming Liang, Project Assistant Professor at the National Astronomical Observatory of Japan. Galaxies, black holes, and intergalactic gas in the cosmic web.' } = Astro.props;
 const sections = [['research','Research'],['cv','CV'],['publications','Publications'],['talks','Talks'],['proposals','Proposals'],['news','News']];
 const home = localUrl();
 ---
@@ -28,8 +28,8 @@ const home = localUrl();
     </header>
     <slot />
     <footer class="site-footer">
-      <div><strong>Yongming Liang <span lang="zh">梁永明</span></strong><br />ICRR · The University of Tokyo</div>
-      <div><a href="mailto:ymliang@icrr.u-tokyo.ac.jp">Get in touch</a><br /><span>Updated September 2026</span></div>
+      <div><strong>Yongming Liang <span lang="zh">梁永明</span></strong><br />Division of Science · National Astronomical Observatory of Japan</div>
+      <div><a href="mailto:yongming.liang@nao.ac.jp">Get in touch</a><br /><span>Updated December 2026</span></div>
     </footer>
   </body>
 </html>

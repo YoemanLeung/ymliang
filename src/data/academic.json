@@ -5,23 +5,29 @@
       "native": "梁永明",
       "japanese_reading": "リャン ヨンミン"
     },
-    "position": "ICRR Fellow",
-    "institution": "Institute for Cosmic Ray Research, The University of Tokyo",
-    "email": "ymliang@icrr.u-tokyo.ac.jp",
+    "position": "Project Assistant Professor",
+    "institution": "Division of Science, National Astronomical Observatory of Japan",
+    "email": "yongming.liang@nao.ac.jp",
     "orcid": "0000-0002-2725-302X",
     "researcher_number": "50985215",
     "links": {
       "researchmap": "https://researchmap.jp/ymliang",
       "orcid": "https://orcid.org/0000-0002-2725-302X",
-      "institution_group": "https://cos.icrr.u-tokyo.ac.jp/20/",
+      "institution_group": "https://sci.nao.ac.jp/main/en/member-en",
       "github": null,
       "google_scholar": null,
       "ads_library": null
     },
     "appointments": [
       {
-        "start": "2025-10",
+        "start": "2026-11",
         "end": null,
+        "role": "Project Assistant Professor",
+        "institution": "National Astronomical Observatory of Japan"
+      },
+      {
+        "start": "2025-10",
+        "end": "2026-10",
         "role": "ICRR Fellow",
         "institution": "ICRR, The University of Tokyo"
       },
@@ -87,6 +93,146 @@
   },
   "papers": [
     {
+      "bibcode": "arXiv:2609.35471",
+      "year": 2026,
+      "date": "2026-12",
+      "date_precision": "month",
+      "source_order": 0,
+      "first_author": "Takeda, Yoshihiro",
+      "title": "Diverse metallicities in protoclusters at z ∼ 3.4 detected by deep learning",
+      "type": "refereed",
+      "venue": "MNRAS, 553(4), stag2110",
+      "doi": "10.1093/mnras/stag2110",
+      "arxiv": "2609.35471",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/arXiv:2609.35471"
+    },
+    {
+      "bibcode": "arXiv:2611.38161",
+      "year": 2026,
+      "date": "2026-11",
+      "date_precision": "month",
+      "source_order": 0,
+      "first_author": "Liang, Yongming",
+      "title": "The Cosmic Himalayas Extended Field (CHEF). II. Hα Kinematics of the Densest Quasar Overdensity at z = 2.2: Two Cold Velocity Groups Separated by 2000 km s⁻¹",
+      "type": "preprint",
+      "venue": "arXiv:2611.38161",
+      "doi": "10.48550/arXiv.2611.38161",
+      "arxiv": "2611.38161",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/arXiv:2611.38161"
+    },
+    {
+      "bibcode": "arXiv:2611.38140",
+      "year": 2026,
+      "date": "2026-11",
+      "date_precision": "month",
+      "source_order": 1,
+      "first_author": "Liang, Yongming",
+      "title": "The Cosmic Himalayas Extended Field (CHEF). I. A Multiwavelength Master Catalog Centered on an Extreme Quasar Concentration and Its Extended Environment",
+      "type": "preprint",
+      "venue": "arXiv:2611.38140",
+      "doi": "10.48550/arXiv.2611.38140",
+      "arxiv": "2611.38140",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/arXiv:2611.38140"
+    },
+    {
+      "bibcode": "arXiv:2611.30054",
+      "year": 2026,
+      "date": "2026-11",
+      "date_precision": "month",
+      "source_order": 2,
+      "first_author": "Shi, Dongdong",
+      "title": "Environmental dependence of the properties of Hα emitters in the extremely massive galaxy protoclusters BOSS1244 and BOSS1542 at z = 2.24",
+      "type": "refereed",
+      "venue": "A&A, accepted · arXiv:2611.30054",
+      "doi": "10.48550/arXiv.2611.30054",
+      "arxiv": "2611.30054",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/arXiv:2611.30054"
+    },
+    {
+      "bibcode": "2026arXiv261030570L",
+      "year": 2026,
+      "date": "2026-10",
+      "date_precision": "month",
+      "source_order": 0,
+      "first_author": "Lin, Jiaqi",
+      "title": "Rest-frame Ultraviolet Variability of Quasars in the Cosmic Himalayas Overdensity",
+      "type": "preprint",
+      "venue": "arXiv:2610.30570",
+      "doi": "10.48550/arXiv.2610.30570",
+      "arxiv": "2610.30570",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/2026arXiv261030570L"
+    },
+    {
+      "bibcode": "arXiv:2610.24092",
+      "year": 2026,
+      "date": "2026-10",
+      "date_precision": "month",
+      "source_order": 1,
+      "first_author": "Wu, Yunjing",
+      "title": "Can Blue UV-Bright Galaxies Drive Reionization at Cosmic Dawn? An M_UV = −19.6 Galaxy with f_esc ≈ 0.85 at z = 9.244",
+      "type": "preprint",
+      "venue": "arXiv:2610.24092",
+      "doi": "10.48550/arXiv.2610.24092",
+      "arxiv": "2610.24092",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/arXiv:2610.24092"
+    },
+    {
+      "bibcode": "arXiv:2610.01454",
+      "year": 2026,
+      "date": "2026-10",
+      "date_precision": "month",
+      "source_order": 2,
+      "first_author": "Travascio, Andrea",
+      "title": "Constraining the density distribution of the cold Circumgalactic Medium of quasars at z > 2 through Lyα, He II and Hα emission",
+      "type": "preprint",
+      "venue": "arXiv:2610.01454",
+      "doi": "10.48550/arXiv.2610.01454",
+      "arxiv": "2610.01454",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/arXiv:2610.01454"
+    },
+    {
+      "bibcode": "arXiv:2609.35221",
+      "year": 2026,
+      "date": "2026-09",
+      "date_precision": "month",
+      "source_order": 0,
+      "first_author": "Shimizu, Shunta",
+      "title": "Probing Spatial Variations in IGM Transmission: Higher Lyα Visibility in an Hα-Selected Galaxy Overdensity at z ≃ 6.2",
+      "type": "preprint",
+      "venue": "arXiv:2609.35221",
+      "doi": "10.48550/arXiv.2609.35221",
+      "arxiv": "2609.35221",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/arXiv:2609.35221"
+    },
+    {
+      "bibcode": "arXiv:2609.34150",
+      "year": 2026,
+      "date": "2026-09",
+      "date_precision": "month",
+      "source_order": 1,
+      "first_author": "Uchiyama, Hisakazu",
+      "title": "PEGASUS (Pfs Emission-line GAlaxy SUrvey with Subaru): II. Metal Poor AGNs in High Equivalent-Width Narrow-Band Emitters",
+      "type": "preprint",
+      "venue": "arXiv:2609.34150",
+      "doi": "10.48550/arXiv.2609.34150",
+      "arxiv": "2609.34150",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/arXiv:2609.34150"
+    },
+    {
+      "bibcode": "arXiv:2609.25455",
+      "year": 2026,
+      "date": "2026-09",
+      "date_precision": "month",
+      "source_order": 2,
+      "first_author": "Kubo, Mariko",
+      "title": "PEGASUS (Pfs Emission-line GAlaxy SUrvey with Subaru): I. Three-dimensional large-scale structures at z > 1 probed with emission-line galaxies",
+      "type": "preprint",
+      "venue": "arXiv:2609.25455",
+      "doi": "10.48550/arXiv.2609.25455",
+      "arxiv": "2609.25455",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/arXiv:2609.25455"
+    },
+    {
       "bibcode": "2026arXiv260708264S",
       "year": 2026,
       "date": "2026-07",
@@ -94,8 +240,8 @@
       "source_order": 0,
       "first_author": "Shimizu, Shunta",
       "title": "Subaru meets JWST: A Direct Measurement of Lyα Escape Fraction at z ≃ 6.2 with Dual Narrow-Band Imaging",
-      "type": "preprint",
-      "venue": "arXiv:2607.08264",
+      "type": "refereed",
+      "venue": "MNRAS, accepted · arXiv:2607.08264",
       "doi": "10.48550/arXiv.2607.08264",
       "arxiv": "2607.08264",
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2026arXiv260708264S"
@@ -164,8 +310,8 @@
       "source_order": 5,
       "first_author": "Peng, Hao",
       "title": "A Python-Based Peeling Framework for Radio Interferometry: Application to uGMRT 650MHz Imaging",
-      "type": "preprint",
-      "venue": "arXiv:2603.10758",
+      "type": "refereed",
+      "venue": "Astronomical Techniques and Instruments, accepted · arXiv:2603.10758",
       "doi": "10.48550/arXiv.2603.10758",
       "arxiv": "2603.10758",
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2026arXiv260310758P"
@@ -619,5 +765,5 @@
       "ads_url": "https://ui.adsabs.harvard.edu/abs/2019ApJ...870...45U"
     }
   ],
-  "updated": "2026-09-09"
+  "updated": "2026-12-02"
 }

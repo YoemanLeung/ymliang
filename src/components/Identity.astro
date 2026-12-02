@@ -6,12 +6,12 @@ const { compact = false, portrait = {src: data.profile.photo, width: 1199, heigh
 <aside class:list={['identity', {compact}]}>
   <img class="portrait" src={localUrl(portrait.src)} alt="Portrait of Yongming Liang" width={portrait.width} height={portrait.height} />
   <h2>Yongming Liang <span lang="zh">梁永明</span></h2>
-  <p class="position">ICRR Fellow</p>
-  <p>Institute for Cosmic Ray Research<br />The University of Tokyo</p>
+  <p class="position">Project Assistant Professor</p>
+  <p>Division of Science<br />National Astronomical Observatory of Japan</p>
   <a class="email" href={'mailto:' + data.profile.email}>{data.profile.email}</a>
   <div class="identity-links">
     <a href={data.profile.links.orcid}>ORCID <span aria-hidden="true">↗</span></a>
     <a href={data.profile.links.researchmap}>researchmap <span aria-hidden="true">↗</span></a>
   </div>
-  <p class="location">Kashiwa, Japan</p>
+  <p class="location">Mitaka, Tokyo, Japan</p>
 </aside>

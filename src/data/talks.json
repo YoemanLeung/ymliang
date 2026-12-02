@@ -1,5 +1,33 @@
 [
   {
+    "id": "pfs-agn-2026",
+    "date": "2026-11-18",
+    "type": "talk",
+    "event": "Toward a Complete Census of AGN with Large Field Surveys: Emerging Results from Subaru PFS",
+    "location": "Kavli IPMU · Kashiwa, Japan",
+    "title": "The Environment of an Extreme Quasar Concentration: A PFS Census of the Cosmic Himalayas",
+    "url": "https://indico.ipmu.jp/event/525/"
+  },
+  {
+    "id": "filaments-ipmu-2026",
+    "date": "2026-10-27",
+    "type": "talk",
+    "event": "Filaments in the multi-scale Universe: understanding their role and detectability",
+    "location": "Kavli IPMU · Kashiwa, Japan",
+    "title": "When Tracers Disagree: Filament Detectability in the Cosmic Himalayas at z~2.2",
+    "url": "https://indico.ipmu.jp/event/522/"
+  },
+  {
+    "id": "jpas-xxii-2026",
+    "date": "2026-10-21",
+    "type": "talk",
+    "event": "J-PAS XXII Collaboration Meeting",
+    "location": "Shanghai Astronomy Museum · Shanghai, China",
+    "title": "The Cosmic Himalayas: A Record Quasar Concentration at Cosmic Noon Bridging AGNs, Galaxies, and IGM",
+    "url": "https://nadc.china-vo.org/events/2026-J-PAS-XXII",
+    "remote": true
+  },
+  {
     "id": "roman-2026",
     "date": "2026-07-14",
     "type": "poster_flash",

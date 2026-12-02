@@ -11,7 +11,7 @@ try {
   const response=await page.goto(server.url+'/cv/',{waitUntil:'networkidle'});
   if(response.status()!==200)throw new Error('CV page did not render');
   await page.evaluate(()=>document.fonts.ready);
-  const pdf=await page.pdf({format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="width:100%;font-family:Arial;font-size:8px;color:#637285;padding:0 17mm;display:flex;justify-content:space-between"><span>Yongming Liang · Curriculum vitae · September 2026</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'});
+  const pdf=await page.pdf({format:'A4',printBackground:true,preferCSSPageSize:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="width:100%;font-family:Arial;font-size:8px;color:#637285;padding:0 17mm;display:flex;justify-content:space-between"><span>Yongming Liang · Curriculum vitae · December 2026</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'});
   const content=await readFile('src/data/academic.json');
   const data=JSON.parse(content);
   const hash=createHash('sha256').update(content).digest('hex');

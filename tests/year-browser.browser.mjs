@@ -90,8 +90,8 @@ try {
     await checkYear(talks, year);
     ids.push(...await talks.locator('[data-year]:not([hidden]) [data-talk-id]').evaluateAll(items => items.map(item => item.dataset.talkId)));
   }
-  assert.equal(ids.length, 58);
-  assert.equal(new Set(ids).size, 58);
+  assert.equal(ids.length, 61);
+  assert.equal(new Set(ids).size, 61);
   assert.equal(await talks.locator('[data-older]').isDisabled(), true);
 
   await talks.locator('select').selectOption('2025');
@@ -145,7 +145,7 @@ try {
   assert.ok((await portrait.boundingBox()).width>=125,'Printed CV portrait is enlarged');
   assert.deepEqual(errors, [], 'Browser initialization and navigation must not throw');
   await checkCosmicScene(browser,base);
-  console.log('Browser checks passed: hero portrait and WebGL controls, career before publications, 14 telescope totals, concise public copy, CV, 58 presentations, year controls, and mobile layout.');
+  console.log('Browser checks passed: hero portrait and WebGL controls, career before publications, 14 telescope totals, concise public copy, CV, 61 presentations, year controls, and mobile layout.');
 } finally {
   await browser?.close();
   await server?.close();

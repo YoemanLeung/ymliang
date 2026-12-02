@@ -7,7 +7,7 @@ const records = JSON.parse(readFileSync(new URL('../src/data/talks.json', import
 test('the year archive includes each sourced presentation once', () => {
   const sorted = chronologicalTalks(records);
   const groups = talksByYear(records);
-  assert.equal(sorted.length, 58);
+  assert.equal(sorted.length, 61);
   assert.deepEqual(groups.map(group => group.year), [2026,2025,2024,2023,2022,2021,2020,2019,2018]);
   assert.deepEqual(groups.flatMap(group => group.talks), sorted);
   assert.equal(new Set(sorted.map(talk => talk.id)).size, sorted.length);

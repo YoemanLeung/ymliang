@@ -1,7 +1,7 @@
 {
-  "content_sha256": "04b10f9352febff15b35c59192e32937781974e13f560237eb7f979ed7ccac3f",
-  "observing_summary_sha256": "4cacabf6c788300f05ef1e31fc88316d6bcb391aec5f4b0d9cc0bf7a06563b55",
-  "updated": "2026-09-10",
-  "papers": 38,
+  "content_sha256": "7de4a6578f32b731d4d5aadac92c8c8287fd770bb2d26e2c5bacf9fcb91dc3d0",
+  "observing_summary_sha256": "da03eb932244402fd5290aeb383ea4717a40dfcc12b3cea11ee1442044d0aad9",
+  "updated": "2026-12-02",
+  "papers": 48,
   "telescopes": 14
 }

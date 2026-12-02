@@ -4,13 +4,25 @@ import {localUrl} from '../lib/publications.mjs';
 ---
 <section class="research-section content-section" id="research" aria-labelledby="research-heading">
   <div class="section-heading"><span class="eyebrow">01 / RESEARCH</span><h2 id="research-heading">A connected Universe</h2></div>
-  <p class="section-intro">From the gas between galaxies to the black holes at their centers, I study how environment shapes the distant Universe.</p>
+  <p class="section-intro">From the gas between galaxies to the black holes at their centers, I combine wide-field imaging, spectroscopy, and multiwavelength observations to study how large-scale environment shapes the distant Universe.</p>
   <div class="research-grid">
-    {researchTopics.map(topic => <article>
-      <span class="research-number" aria-hidden="true">{topic.number}</span>
-      <h3><a class="research-title-link" href={localUrl('research/'+topic.slug+'/')}>{topic.title}</a></h3>
-      <p>{topic.summary}</p>
-      <a href={localUrl('research/'+topic.slug+'/')} aria-label={'Read about '+topic.title}>Explore this research <span aria-hidden="true">→</span></a>
+    {researchTopics.map(topic => <article class="research-card">
+      <a class:list={['research-media', `research-media--${topic.cardImageMode ?? topic.imageMode}`]} href={localUrl('research/'+topic.slug+'/')} aria-hidden="true" tabindex="-1">
+        <img src={localUrl(topic.cardImage)} alt="" loading="lazy" />
+      </a>
+      <div class="research-card-body">
+        <span class="research-number">{topic.number}</span>
+        <h3><a class="research-title-link" href={localUrl('research/'+topic.slug+'/')}>{topic.title}</a></h3>
+        <p class="research-card-sub">{topic.subtitle}</p>
+        <p class="research-card-summary">{topic.summary}</p>
+        <ul class="research-tags" aria-label="Research focus and observatories">
+          {topic.tags.map(tag => <li>{tag}</li>)}
+        </ul>
+        <div class="research-card-actions">
+          <a href={localUrl('research/'+topic.slug+'/')} aria-label={'Read about '+topic.title}>Explore this research <span aria-hidden="true">→</span></a>
+          {topic.primaryExternalLink && <a class="research-ext-link" href={topic.primaryExternalLink.url}>{topic.primaryExternalLink.label} <span aria-hidden="true">↗</span></a>}
+        </div>
+      </div>
     </article>)}
   </div>
 </section>

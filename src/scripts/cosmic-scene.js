@@ -38,8 +38,8 @@ export async function mountCosmicScene() {
     }
     if(disposed)return;
     renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio,window.innerWidth<700?1.25:1.5));
-    renderer.setClearColor(0x091224,0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,window.innerWidth<700?1.25:2));
+    renderer.setClearColor(0x050b18,0);
     const scene=new THREE.Scene();
     const camera=new THREE.PerspectiveCamera(46,1,.1,180);
     const cameraStart=new THREE.Vector3(2,1.5,37);
@@ -77,9 +77,12 @@ export async function mountCosmicScene() {
           mat3 projected=rotation*kernel*transpose(rotation);
           float a=projected[0][0],b=projected[1][1],c=projected[0][1];
           float largest=.5*(a+b+sqrt((a-b)*(a-b)+4.0*c*c));
-          float normalization=36.0*largest;
+          float projScale=viewportHeight*projectionMatrix[1][1]/(2.0*max(1.0,-mv.z));
+          float maxSplat=mix(5.0,56.0,smoothstep(.03,.38,tone))*pixelRatio;
+          pixelSize=clamp(5.2*sqrt(largest)*projScale,1.8*pixelRatio,maxSplat);
+          float worldSpan=pixelSize/max(projScale,1e-6);
+          float normalization=worldSpan*worldSpan;
           inverseKernel=vec3(b,a,-2.0*c)*normalization/max(a*b-c*c,1e-10);
-          pixelSize=clamp(6.0*sqrt(largest)*viewportHeight*projectionMatrix[1][1]/(2.0*max(1.0,-mv.z)),2.0*pixelRatio,110.0*pixelRatio);
           gl_PointSize=pixelSize;
           gl_Position=projectionMatrix*mv;
         }`,
@@ -94,11 +97,15 @@ export async function mountCosmicScene() {
           float r2=dot(p,p);
           if(r2>.25)discard;
           float exponent=dot(vec3(p.x*p.x,p.y*p.y,p.x*p.y),inverseKernel);
-          float diffuse=max(0.0,exp(-.5*exponent)-.011109);
-          float core=exp(-r2*pixelSize*pixelSize/(2.2*pixelRatio*pixelRatio));
-          vec3 filament=mix(vec3(.20,.47,.84),vec3(.80,.91,1.0),pointTone);
-          vec3 color=mix(filament,vec3(1.0,.88,.64),smoothstep(.62,1.0,pointTone)*.80);
-          float alpha=min(1.0,pointOpacity*(diffuse*.74+core*1.95));
+          float filamentWeight=smoothstep(.03,.42,pointTone);
+          float diffuse=max(0.0,exp(-.95*exponent)-.015)*filamentWeight;
+          float px2=r2*pixelSize*pixelSize/(pixelRatio*pixelRatio);
+          float pin=exp(-px2/.60);
+          float halo=exp(-px2/4.8)*.28*filamentWeight;
+          vec3 filamentCol=mix(vec3(.20,.50,.95),vec3(.74,.90,1.0),pointTone);
+          vec3 coreCol=mix(vec3(.92,.96,1.0),vec3(1.0,.88,.62),smoothstep(.48,1.0,pointTone));
+          vec3 color=mix(filamentCol,coreCol,clamp(pin*1.15+halo*.42,0.0,1.0));
+          float alpha=min(1.0,pointOpacity*(diffuse*1.45+halo*1.05+pin*2.75));
           gl_FragColor=vec4(color,alpha);
         }`,
       transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,

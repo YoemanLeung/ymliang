@@ -17,7 +17,7 @@ export async function checkCosmicScene(browser, base) {
   await page.locator('[data-cosmic-stage][data-state="ready"]').waitFor();
   assert.equal(await page.locator('.scene-caption,.scene-key').count(),0);
   assert.ok((await stage.getAttribute('data-source-url')).startsWith(new URL(base+'/').pathname+'data/'));
-  assert.ok(await page.locator('canvas').evaluate(canvas=>canvas.width<=Math.ceil(canvas.clientWidth*1.5)));
+  assert.ok(await page.locator('canvas').evaluate(canvas=>canvas.width<=Math.ceil(canvas.clientWidth*2)));
   const initial=await page.evaluate(()=>window.cosmicDraws.at(-1));
   assert.equal(initial.mode,0,'Only points are rendered; no filament line primitives');
   assert.ok(initial.count>5000 && initial.count<12000);

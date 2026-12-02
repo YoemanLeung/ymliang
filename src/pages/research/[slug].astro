@@ -20,9 +20,23 @@ const byId = new Map(references.map(paper => [paper.bibcode, paper]));
       <p class="eyebrow">RESEARCH / {topic.number}</p>
       <h1>{topic.title}</h1>
       <p class="research-subtitle">{topic.subtitle}</p>
+      <ul class="research-tags research-tags-header" aria-label="Key topics and facilities">
+        {topic.tags.map(tag => <li>{tag}</li>)}
+      </ul>
     </header>
+    <figure class:list={['research-hero-figure', `research-hero-figure--${topic.detailImageMode ?? topic.imageMode}`]}>
+      <img src={localUrl(topic.detailImage)} alt={topic.imageAlt} />
+      <figcaption><span>{topic.imageCaption}</span> <em>{topic.imageCredit}</em></figcaption>
+    </figure>
     <div class="research-story">
-      <aside class="research-question"><p class="eyebrow">THE QUESTION</p><p>{topic.question}</p><a href="#references">References ↓</a></aside>
+      <aside class="research-question">
+        <p class="eyebrow">THE QUESTION</p>
+        <p>{topic.question}</p>
+        {topic.highlights && <dl class="research-highlights">
+          {topic.highlights.map(item => <div><dt>{item.value}</dt><dd>{item.label}</dd></div>)}
+        </dl>}
+        <a href="#references">References ↓</a>
+      </aside>
       <div class="research-prose">
         <p class="research-lead">{topic.introduction}</p>
         {topic.sections.map(section => <section>

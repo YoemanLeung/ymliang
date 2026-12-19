@@ -300,14 +300,15 @@
   .space .site-header {border-top:3px solid #163a63;background:rgba(246,248,251,.92);backdrop-filter:blur(14px)}
   .space .wordmark {letter-spacing:.01em}
   .space .brand-mark {color:var(--warm)}
-  .space-hero {position:relative;height:min(820px,calc(100svh - 73px));min-height:700px;overflow:hidden;background:radial-gradient(ellipse at 54% 44%,rgba(28,66,138,.28),transparent 64%),#060d1c;border-bottom:1px solid rgba(173,202,242,.22);box-shadow:0 12px 34px rgba(9,18,36,.12)}
+  .space-hero {position:relative;height:min(820px,calc(100svh - 73px));min-height:700px;overflow:hidden;background:radial-gradient(ellipse at 56% 40%,#0b1a33 0%,#040b19 65%,#030812);border-bottom:1px solid rgba(173,202,242,.22);box-shadow:0 12px 34px rgba(9,18,36,.12)}
   .cosmic-stage {position:absolute;inset:0}
-  .cosmic-stage::before {content:'';position:absolute;inset:0;background:radial-gradient(1px 1px at 64% 26%,#d8e8ff 90%,transparent),radial-gradient(1.6px 1.6px at 75% 64%,#a7d4ff 50%,transparent),radial-gradient(1.2px 1.2px at 83% 35%,#f6d5a8 90%,transparent),radial-gradient(1px 1px at 90% 74%,#ecc2d6 90%,transparent);pointer-events:none}
+  .cosmic-stage:not([data-state="ready"])::before {content:'';position:absolute;inset:0;background:radial-gradient(1px 1px at 64% 26%,#d8e8ff 90%,transparent),radial-gradient(1.6px 1.6px at 75% 64%,#a7d4ff 50%,transparent),radial-gradient(1.2px 1.2px at 83% 35%,#f6d5a8 90%,transparent),radial-gradient(1px 1px at 90% 74%,#ecc2d6 90%,transparent);pointer-events:none}
   #cosmic-canvas {width:100%;height:100%;display:block;position:relative;cursor:grab}
   #cosmic-canvas:active {cursor:grabbing}
-  .space-hero::after {content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,9,20,.62) 0%,rgba(4,9,20,.14) 50%,transparent 100%),linear-gradient(0deg,rgba(4,9,20,.36),transparent 18%);pointer-events:none}
+  .space-hero::after {content:'';position:absolute;inset:0;background:radial-gradient(ellipse 42% 56% at 17% 48%,rgba(3,9,21,.86),rgba(3,9,21,.73) 46%,transparent 94%),
+    linear-gradient(0deg,rgba(3,8,20,.51),transparent 21%),linear-gradient(90deg,#03091742,transparent 53%);pointer-events:none}
   .space-hero-layout {position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:clamp(40px,6vw,85px);max-width:1210px;height:100%;margin:auto;padding:44px 40px 104px;pointer-events:none}
-  .space-hero-copy {min-width:0;text-shadow:0 2px 18px rgba(7,14,28,.8)}
+  .space-hero-copy {min-width:0;text-shadow:0 1px 5px #020817df,0 2px 20px #050c1b9c}
   .space-hero-copy .eyebrow {letter-spacing:.22em;font-size:.82rem;color:#e8c78e}
   .space-hero-copy [lang] {margin-left:12px;letter-spacing:.16em}
   .space-hero h1 {font-size:clamp(3.7rem,6.2vw,5.9rem);line-height:1.06;letter-spacing:-.042em;margin:20px 0 26px;color:#f7f9fd}
@@ -359,6 +360,10 @@
   .space .site-footer {max-width:1080px;padding-inline:40px}
 }
 @layer responsive {
+  @media(min-width:781px) and (max-width:1130px) {
+    .space-hero::after {background:radial-gradient(ellipse 54% 61% at 12% 48%,#030915ec,#030915ba 56%,transparent 89%),
+      linear-gradient(0deg,#03081485,transparent 21%)}
+  }
   @media(max-width:780px) {
     .career-grid {grid-template-columns:1fr;gap:18px}
     .career-grid>div {padding:20px 20px}
@@ -384,7 +389,10 @@
     .hero-profile .identity p {font-size:.76rem;line-height:1.5;grid-column:2}
     .hero-profile .identity .email {grid-column:1/-1;margin-top:14px}
     .hero-profile .identity-links {grid-column:1/-1;margin-top:9px}
-    .space-hero::after {background:linear-gradient(180deg,rgba(9,18,36,.22) 0%,transparent 65%,rgba(9,18,36,.52) 100%)}
+    .space-hero::after {background:radial-gradient(ellipse 100% 26% at 10% 23%,#030b19d9 13%,#030b1996 51%,transparent 79%),
+      radial-gradient(ellipse 98% 16% at 27% 32%,#030b19de 20%,#030b19aa 55%,transparent 82%),
+      linear-gradient(0deg,#020916b8,transparent 26%)}
+    .space-hero-copy .eyebrow {text-shadow:0 1px 4px #030915,0 1px 8px #030915}
     .scene-controls {right:22px;bottom:24px}
     .scroll-cue {left:22px;bottom:27px;font-size:.72rem;gap:12px}
     .space-content {padding:0 22px 28px}

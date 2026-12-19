@@ -8,8 +8,22 @@ export async function checkCosmicScene(browser, base) {
     window.cosmicDraws=[];
     const draw=WebGL2RenderingContext.prototype.drawArrays;
     WebGL2RenderingContext.prototype.drawArrays=function(mode,first,count){
-      if(this.canvas.id==='cosmic-canvas')window.cosmicDraws.push({time:performance.now(),mode,count});
-      return draw.call(this,mode,first,count);
+      draw.call(this,mode,first,count);
+      if(this.canvas.id!=='cosmic-canvas')return;
+      window.cosmicDraws.push({time:performance.now(),mode,count});
+      // Sample the first frame before the browser clears the WebGL drawing buffer.
+      if(window.cosmicColours)return;
+      const sample=new OffscreenCanvas(320,205);
+      const context=sample.getContext('2d',{alpha:false});
+      context.drawImage(this.canvas,0,0,sample.width,sample.height);
+      const rgba=context.getImageData(0,0,sample.width,sample.height).data;
+      let cool=0,warm=0;
+      for(let i=0;i<rgba.length;i+=4){
+        const red=rgba[i],blue=rgba[i+2];
+        if(blue>red+20)cool++;
+        if(red>blue+10)warm++;
+      }
+      window.cosmicColours={cool,warm};
     };
   });
   await page.goto(base+'/',{waitUntil:'networkidle'});
@@ -20,7 +34,10 @@ export async function checkCosmicScene(browser, base) {
   assert.ok(await page.locator('canvas').evaluate(canvas=>canvas.width<=Math.ceil(canvas.clientWidth*2)));
   const initial=await page.evaluate(()=>window.cosmicDraws.at(-1));
   assert.equal(initial.mode,0,'Only points are rendered; no filament line primitives');
-  assert.ok(initial.count>5000 && initial.count<12000);
+  assert.equal(initial.count,10942);
+  const colours=await page.evaluate(()=>window.cosmicColours);
+  assert.ok(colours.cool>100 && colours.warm>0,'Show blue structure and warm cores in the opening frame');
+  assert.equal(await stage.evaluate(el=>getComputedStyle(el,'::before').content),'none');
   await page.locator('#motion-toggle').click();
   await page.evaluate(()=>window.cosmicDraws=[]);
   await page.waitForFunction(()=>window.cosmicDraws.length>=8);
@@ -45,6 +62,7 @@ export async function checkCosmicScene(browser, base) {
   await page.locator('[data-state="fallback"]').waitFor();
   assert.equal(await page.locator('.hero-profile').isVisible(),true);
   assert.equal(await page.locator('#motion-toggle').isVisible(),false);
+  assert.notEqual(await stage.evaluate(el=>getComputedStyle(el,'::before').content),'none');
   assert.deepEqual(errors,[]);
   await page.close();
 

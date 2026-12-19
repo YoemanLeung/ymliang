@@ -57,63 +57,69 @@ export async function mountCosmicScene() {
     const material=new THREE.ShaderMaterial({
       uniforms:{pixelRatio:{value:renderer.getPixelRatio()},viewportHeight:{value:1}},
       vertexShader:`
-        attribute vec3 variance;
-        attribute vec3 covariance;
-        attribute float opacity;
-        attribute float tone;
-        varying float pointOpacity;
-        varying float pointTone;
-        varying float pixelSize;
-        varying vec3 inverseKernel;
-        uniform float pixelRatio;
-        uniform float viewportHeight;
+        attribute vec3 variance, covariance;
+        attribute float opacity, tone;
+        uniform float pixelRatio,viewportHeight;
+        varying vec2 axes,invScale;
+        varying float diameter;
+        varying vec3 envelopeCol, ridgeCol, haloCol, coreCol;
         void main(){
-          pointOpacity=opacity;
-          pointTone=tone;
-          vec4 mv=modelViewMatrix*vec4(position,1.0);
-          mat3 kernel=mat3(variance.x,covariance.x,covariance.y,
+          vec4 view=modelViewMatrix*vec4(position,1.);
+          gl_Position=projectionMatrix*view;
+          float depth=max(1.,-view.z);
+          mat3 K=mat3(variance.x,covariance.x,covariance.y,
             covariance.x,variance.y,covariance.z,covariance.y,covariance.z,variance.z);
-          mat3 rotation=mat3(modelViewMatrix);
-          mat3 projected=rotation*kernel*transpose(rotation);
-          float a=projected[0][0],b=projected[1][1],c=projected[0][1];
-          float largest=.5*(a+b+sqrt((a-b)*(a-b)+4.0*c*c));
-          float projScale=viewportHeight*projectionMatrix[1][1]/(2.0*max(1.0,-mv.z));
-          float maxSplat=mix(5.0,56.0,smoothstep(.03,.38,tone))*pixelRatio;
-          pixelSize=clamp(5.2*sqrt(largest)*projScale,1.8*pixelRatio,maxSplat);
-          float worldSpan=pixelSize/max(projScale,1e-6);
-          float normalization=worldSpan*worldSpan;
-          inverseKernel=vec3(b,a,-2.0*c)*normalization/max(a*b-c*c,1e-10);
-          gl_PointSize=pixelSize;
-          gl_Position=projectionMatrix*mv;
+          // Include the perspective derivative when projecting the local covariance.
+          mat3 J=mat3(1.,0.,0.,0.,1.,0.,view.xy/depth,1.) * mat3(modelViewMatrix);
+          mat3 C=J*K*transpose(J);
+          float a=C[0][0],b=C[1][1],c=C[0][1];
+          float delta=length(vec2(a-b,2.*c));
+          float hi=.5*(a+b+delta),lo=max(.00001,.5*(a+b-delta));
+          float px=viewportHeight*projectionMatrix[1][1]/(2.*depth*pixelRatio);
+          float elongation=sqrt(lo/hi);
+          float orientation=.5*atan(2.*c,a-b+.0000001);
+          axes=vec2(cos(orientation),sin(orientation));
+          float extent=px*sqrt(hi);
+          float ridge=smoothstep(.05,.5,1.-elongation);
+          float major=clamp(extent*(.81+.19*ridge),1.18,12.5);
+          float minor=max(.92,major*mix(.98,.78,ridge)*max(elongation,.44));
+          diameter=clamp(major*4.25,6.,mix(7.,49.,smoothstep(.035,.2,tone)));
+          invScale=1./vec2(major,minor);
+          // Project once per galaxy. Only the Gaussian profiles vary across its footprint.
+          float weight=opacity*mix(1.28,.63,smoothstep(22.,50.,depth));
+          float filament=smoothstep(.018,.218,tone);
+          float core=smoothstep(.325,.79,tone);
+          vec3 haze=weight*mix(vec3(.20,.28,.93),vec3(.23,.64,1.),filament);
+          vec3 peak=weight*mix(vec3(.72,.87,1.),vec3(1.,.67,.28),sqrt(core));
+          envelopeCol=(.22+.78*filament)*(haze*(2.12-1.34*core)+weight*core*vec3(1.,.51,.18)*1.42);
+          ridgeCol=haze*(.29+.71*ridge)*filament*2.65;
+          haloCol=peak*(.43+1.16*core);
+          coreCol=peak*mix(14.,7.,core);
+          gl_PointSize=diameter*pixelRatio;
         }`,
       fragmentShader:`
-        varying float pointOpacity;
-        varying float pointTone;
-        varying float pixelSize;
-        varying vec3 inverseKernel;
-        uniform float pixelRatio;
+        varying vec2 axes,invScale;
+        varying float diameter;
+        varying vec3 envelopeCol, ridgeCol, haloCol, coreCol;
         void main(){
           vec2 p=vec2(gl_PointCoord.x-.5,.5-gl_PointCoord.y);
-          float r2=dot(p,p);
-          if(r2>.25)discard;
-          float exponent=dot(vec3(p.x*p.x,p.y*p.y,p.x*p.y),inverseKernel);
-          float filamentWeight=smoothstep(.03,.42,pointTone);
-          float diffuse=max(0.0,exp(-.95*exponent)-.015)*filamentWeight;
-          float px2=r2*pixelSize*pixelSize/(pixelRatio*pixelRatio);
-          float pin=exp(-px2/.60);
-          float halo=exp(-px2/4.8)*.28*filamentWeight;
-          vec3 filamentCol=mix(vec3(.20,.50,.95),vec3(.74,.90,1.0),pointTone);
-          vec3 coreCol=mix(vec3(.92,.96,1.0),vec3(1.0,.88,.62),smoothstep(.48,1.0,pointTone));
-          vec3 color=mix(filamentCol,coreCol,clamp(pin*1.15+halo*.42,0.0,1.0));
-          float alpha=min(1.0,pointOpacity*(diffuse*1.45+halo*1.05+pin*2.75));
-          gl_FragColor=vec4(color,alpha);
+          float r=dot(p,p);
+          if(r>.25)discard;
+          p*=diameter;
+          vec2 v=vec2(dot(p,axes),dot(p,vec2(axes.y,-axes.x)))*invScale;
+          vec2 q=v*v;
+          float d2=dot(p,p);
+          vec3 rgb=envelopeCol*exp(-.48*(q.x+q.y))+ridgeCol*exp(-1.86*q.x-10.*q.y)
+                  +haloCol*exp(-.165*d2)+coreCol*exp(-2.11*d2);
+          rgb*=1.-smoothstep(.128,.249,r);
+          gl_FragColor=vec4(rgb,max(rgb.r,max(rgb.g,rgb.b)));
         }`,
-      transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+      transparent:true,depthWrite:false,blending:THREE.CustomBlending,
+      // Screen blending keeps overlapping cores distinct from the blue envelope.
+      blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcColorFactor,
     });
     cloud.add(new THREE.Points(geometry,material));
     disposables.push(geometry,material);
-    cloud.rotation.z=-.18;
-    cloud.rotation.x=.10;
     controls=new OrbitControls(camera,canvas);
     controls.target.set(0,0,0);
     controls.enableZoom=false;
@@ -148,9 +154,13 @@ export async function mountCosmicScene() {
       const {width,height}=host.getBoundingClientRect();
       renderer.setSize(width,height,false);
       camera.aspect=width/height;
-      // Spread the web across the background behind the title and profile.
-      cloud.position.set(0,width<700?1:0,0);
-      cloud.scale.setScalar(width<700?.85:1.3);
+      const stacked=width<=780;
+      // Frame the same slab in the open area beside the headline.
+      const gap=Math.max(0,Math.min(1,(width-830)/420));
+      cloud.position.set(stacked?2.38:-1.62+1.54*gap,stacked?-.43:-2.8,0);
+      cloud.scale.setScalar(stacked ? .735 : 1.19);
+      cloud.rotation.z=stacked?-.31:-.37;
+      cloud.rotation.x=stacked ? .115 : -.115;
       material.uniforms.viewportHeight.value=height*renderer.getPixelRatio();
       camera.updateProjectionMatrix();
       draw();

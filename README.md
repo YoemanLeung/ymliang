@@ -7,7 +7,7 @@ A static academic website with a Three.js homepage:
 - `/publications/`: dedicated publication browser.
 - `/talks/`: dedicated presentation archive.
 - `/proposals/`: compatibility redirect to the compact telescope summary at `/#proposals`. Proposals have no detailed public list or year controls. The publication and talk reading pages retain their bounded year panels.
-- `/research/galaxy-igm/`, `/research/cosmic-himalayas/`, `/research/high-redshift/`: short research introductions with linked references at the bottom. Static HTML without client scripts or a WebGL dependency.
+- `/research/galaxy-igm/`, `/research/cosmic-himalayas/`, `/research/chef-survey/`, `/research/roman-highz/`: short research introductions with paper figures and linked references at the bottom. Static HTML without client scripts or a WebGL dependency.
 - `/cv/`: print-friendly full CV, also available as `files/yongming-liang-cv.pdf`.
 
 Personal academic website of Yongming Liang. Hosted on GitHub Pages at [yoemanleung.github.io/ymliang/](https://yoemanleung.github.io/ymliang/).
@@ -37,7 +37,7 @@ The PDF renderer supports `PLAYWRIGHT_EXECUTABLE_PATH` for an already installed 
 
 ## Content and ordering
 
-Maintain `src/data/academic.json`. The homepage, separate publication page, and CV use it. All **48 papers/preprints** are ordered by their ADS publication month, newest first, preserving ADS result order for ties. First-author and coauthor papers are mixed. Journal/preprint status is a label, not a sorting priority. Proposals and conference abstracts are excluded from the paper list.
+Maintain `src/data/academic.json`. The homepage, separate publication page, and CV use it. All **49 papers/preprints** are ordered by their ADS publication month, newest first, preserving ADS result order for ties. First-author and coauthor papers are mixed. Journal/preprint status is a label, not a sorting priority. Proposals and conference abstracts are excluded from the paper list.
 
 Dates have month precision; they do not claim exact day-level order. Authorship labels currently use the first named author followed by “et al.”; the linked ADS record provides full author order. No corresponding-author markers are inferred.
 

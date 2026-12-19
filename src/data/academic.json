@@ -93,11 +93,25 @@
   },
   "papers": [
     {
-      "bibcode": "arXiv:2609.35471",
+      "bibcode": "arXiv:2612.29068",
       "year": 2026,
       "date": "2026-12",
       "date_precision": "month",
       "source_order": 0,
+      "first_author": "Liang, Yongming",
+      "title": "A Pathfinder Study of High-z Galaxies with Roman: Candidate GN-z11 Analogs at z ∼ 10 and Luminosity Functions, Pairs, and Clustering at z ∼ 5–10",
+      "type": "preprint",
+      "venue": "arXiv:2612.29068",
+      "doi": "10.48550/arXiv.2612.29068",
+      "arxiv": "2612.29068",
+      "ads_url": "https://ui.adsabs.harvard.edu/abs/arXiv:2612.29068"
+    },
+    {
+      "bibcode": "arXiv:2609.35471",
+      "year": 2026,
+      "date": "2026-12",
+      "date_precision": "month",
+      "source_order": 1,
       "first_author": "Takeda, Yoshihiro",
       "title": "Diverse metallicities in protoclusters at z ∼ 3.4 detected by deep learning",
       "type": "refereed",

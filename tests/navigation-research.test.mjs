@@ -42,11 +42,11 @@ test('browsing all available years preserves every paper exactly once and in chr
     index = moveYear(index,1,groups.length);
   }
   assert.deepEqual(visited,papers.map(paper=>paper.bibcode));
-  assert.equal(new Set(visited).size,48);
+  assert.equal(new Set(visited).size,49);
 });
 
 test('each research page has resolvable references in date order and no orphan citations', () => {
-  assert.equal(new Set(researchTopics.map(topic=>topic.slug)).size,3);
+  assert.equal(new Set(researchTopics.map(topic=>topic.slug)).size,4);
   for (const topic of researchTopics) {
     assert.match(topic.slug,/^[a-z]+(?:-[a-z]+)*$/);
     const references=topicReferences(topic,data.papers);

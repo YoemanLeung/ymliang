@@ -42,6 +42,10 @@ const byId = new Map(references.map(paper => [paper.bibcode, paper]));
         {topic.sections.map(section => <section>
           <h2>{section.heading}</h2>
           <p>{section.text}</p>
+          {section.figure && <figure class:list={['research-section-figure', `research-hero-figure--${section.figure.mode ?? 'diagram'}`]}>
+            <img src={localUrl(section.figure.src)} alt={section.figure.alt} />
+            <figcaption><span>{section.figure.caption}</span> <em>{section.figure.credit}</em></figcaption>
+          </figure>}
           <p class="research-citations">{section.citations.map(id => <a href={'#reference-'+id}>{shortCitation(byId.get(id))}</a>)}{section.links?.map(link => <a href={link.url}>{link.label} <span aria-hidden="true">↗</span></a>)}</p>
         </section>)}
       </div>
